@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O-Hyphen — Disciplined Investment Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FAFAF8;--white:#FFF;--soft:#F3F2EE;--warm-bg:#EDECEA;
+  --dark:#1A1A1A;--dark2:#242424;
+  --text:#1A1A1A;--text2:#5A5A58;--text3:#8A8A86;--text4:#B0B0AC;
+  --green:#2D5A3D;--green-bg:#E8F0EB;--green-light:#7DD3A0;
+  --amber:#C4935A;--amber-bg:#FDF6EE;
+  --border:#E5E4E0;--border2:#D1D0CC;
+  --r:12px;--rl:16px;--rxl:24px;
+  --sans:'Instrument Sans',-apple-system,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --sh:0 2px 8px rgba(0,0,0,.06);--shl:0 8px 30px rgba(0,0,0,.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--green);color:#fff}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:72px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+nav.scrolled{background:rgba(250,250,248,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-inner{width:100%;max-width:1200px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:var(--text);text-decoration:none;display:flex;align-items:center}
+.nav-logo-img{height:32px;width:auto}
+.dash{display:inline-block;width:14px;height:2px;background:var(--green);margin:0 1px}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:.55rem 1.3rem!important;background:var(--dark);color:#fff!important;border-radius:100px;transition:all .2s}
+.nav-cta:hover{background:var(--dark2);transform:translateY(-1px)}
+.mob-btn{display:none;background:none;border:none;cursor:pointer;width:32px;height:32px;position:relative}
+.mob-btn span{display:block;width:20px;height:2px;background:var(--text);position:absolute;left:6px;transition:all .3s;border-radius:2px}
+.mob-btn span:nth-child(1){top:10px}.mob-btn span:nth-child(2){top:16px}.mob-btn span:nth-child(3){top:22px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 2rem 80px;position:relative;overflow:hidden}
+.hero-shape{position:absolute;border-radius:50%;pointer-events:none}
+.hero-shape-1{top:-200px;right:-200px;width:800px;height:800px;background:radial-gradient(circle,var(--green-bg) 0%,transparent 70%);opacity:.5}
+.hero-shape-2{bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,var(--amber-bg) 0%,transparent 70%);opacity:.4}
+.hero-inner{max-width:1200px;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem .4rem .6rem;background:var(--green-bg);border-radius:100px;font-size:.82rem;font-weight:500;color:var(--green);margin-bottom:1.5rem;opacity:0;animation:su .6s ease .1s forwards}
+.hero-dot{width:8px;height:8px;background:var(--green);border-radius:50%;position:relative}
+.hero-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:var(--green);opacity:.3;animation:pulse 2s ease infinite}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4rem);font-weight:400;line-height:1.12;letter-spacing:-.02em;margin-bottom:1.5rem;opacity:0;animation:su .6s ease .2s forwards}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero-desc{font-size:1.12rem;color:var(--text2);line-height:1.7;max-width:520px;margin-bottom:2rem;opacity:0;animation:su .6s ease .35s forwards}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;opacity:0;animation:su .6s ease .5s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;background:var(--dark);color:#fff;border:none;border-radius:100px;font-family:var(--sans);font-size:.95rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all .2s}
+.btn-p:hover{background:var(--dark2);transform:translateY(-1px);box-shadow:var(--shl)}
+.btn-p svg{width:16px;height:16px;transition:transform .2s}
+.btn-p:hover svg{transform:translateX(2px)}
+.btn-s{display:inline-flex;align-items:center;padding:.85rem 1.8rem;background:transparent;color:var(--text);border:1.5px solid var(--border2);border-radius:100px;font-family:var(--sans);font-size:.95rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all .2s}
+.btn-s:hover{border-color:var(--text);background:var(--white)}
+
+.hero-visual{display:flex;justify-content:center;align-items:center;opacity:0;animation:fi 1s ease .4s forwards}
+.hero-card-wrap{position:relative;width:100%;max-width:440px}
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:2rem;box-shadow:var(--shl);position:relative}
+.hero-card::before{content:'';position:absolute;top:-12px;left:20px;right:20px;height:12px;background:#fff;border-radius:var(--rl) var(--rl) 0 0;border:1px solid var(--border);border-bottom:none;opacity:.6}
+.hero-card::after{content:'';position:absolute;top:-22px;left:40px;right:40px;height:12px;background:#fff;border-radius:var(--rl) var(--rl) 0 0;border:1px solid var(--border);border-bottom:none;opacity:.3}
+.hc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.hc-label{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.hc-status{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:500;color:var(--green);background:var(--green-bg);padding:.3rem .7rem;border-radius:100px}
+.hc-status::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+.hc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.hc-metric{padding:1.2rem;background:var(--soft);border-radius:var(--r)}
+.hc-metric span{display:block;font-size:.75rem;font-weight:500;color:var(--text3);margin-bottom:.4rem}
+.hc-metric strong{font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.hc-metric strong.g{color:var(--green)}
+.hc-bars{display:flex;flex-direction:column;gap:.75rem}
+.hc-bar{display:flex;align-items:center;gap:.75rem}
+.hc-bar label{font-size:.78rem;font-weight:500;color:var(--text3);width:100px;flex-shrink:0}
+.hc-bar-track{flex:1;height:8px;background:var(--soft);border-radius:100px;overflow:hidden}
+.hc-bar-fill{height:100%;border-radius:100px;transition:width 1.5s ease}
+.fill-g{background:var(--green)}.fill-a{background:var(--amber)}.fill-m{background:var(--text4)}
+
+/* TRUST */
+.trust{padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--white)}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.75rem}
+.trust-ic{width:40px;height:40px;background:var(--green-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0}
+.trust-ic svg{width:18px;height:18px}
+.trust-item p{font-size:.88rem;font-weight:500;color:var(--text2)}
+.trust-item p strong{color:var(--text);font-weight:600}
+
+/* SECTIONS */
+section{padding:clamp(5rem,10vw,7rem) 2rem}
+.si{max-width:1200px;margin:0 auto}
+.sh{margin-bottom:3.5rem}
+.sh.c{text-align:center}
+.sh.c .sd{margin-left:auto;margin-right:auto}
+.st{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:.75rem}
+.st::before{content:'';width:8px;height:8px;background:var(--green);border-radius:2px;transform:rotate(45deg)}
+.stitle{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+.stitle em{font-style:italic;color:var(--green)}
+.sd{font-size:1.05rem;color:var(--text2);line-height:1.7;max-width:580px}
+
+/* PHILOSOPHY */
+#philosophy{background:var(--bg)}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.phil-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:2.5rem 2rem;transition:all .3s;position:relative;overflow:hidden}
+.phil-card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shl)}
+.phil-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transition:transform .3s}
+.phil-card:hover::after{transform:scaleX(1)}
+.phil-ic{width:44px;height:44px;background:var(--green-bg);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:1.2rem}
+.phil-ic svg{width:20px;height:20px}
+.phil-card h3{font-size:1.15rem;font-weight:600;margin-bottom:.65rem}
+.phil-card p{font-size:.92rem;color:var(--text2);line-height:1.7}
+
+/* APPROACH */
+#approach{background:var(--white)}
+.appr-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.appr-text p{font-size:1.02rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem}
+.appr-items{display:flex;flex-direction:column;gap:1rem}
+.appr-item{display:flex;gap:1rem;padding:1.5rem;background:var(--bg);border-radius:var(--r);border:1px solid transparent;transition:all .3s}
+.appr-item:hover{background:var(--white);border-color:var(--border);box-shadow:var(--sh)}
+.appr-item-ic{width:36px;height:36px;background:var(--green-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0;margin-top:2px}
+.appr-item-ic svg{width:16px;height:16px}
+.appr-item h4{font-size:.98rem;font-weight:600;margin-bottom:.3rem}
+.appr-item p{font-size:.88rem;color:var(--text2);line-height:1.6}
+
+/* RISK */
+#risk{background:var(--dark);color:#fff}
+#risk .st{color:rgba(255,255,255,.5)}
+#risk .st::before{background:rgba(255,255,255,.5)}
+#risk .stitle{color:#fff}
+#risk .stitle em{color:var(--green-light)}
+#risk .sd{color:rgba(255,255,255,.6)}
+.risk-quote{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.6rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.8);text-align:center;max-width:650px;margin:-.5rem auto 3.5rem;line-height:1.6;padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:var(--rl);background:rgba(255,255,255,.03)}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.risk-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:1.8rem;transition:all .3s}
+.risk-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);transform:translateY(-2px)}
+.risk-card-ic{width:40px;height:40px;background:rgba(125,211,160,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--green-light)}
+.risk-card-ic svg{width:18px;height:18px}
+.risk-card h4{font-size:.98rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.risk-card p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.65}
+
+/* ACCOUNTS */
+#accounts{background:var(--bg)}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.acc-text p{font-size:1.02rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem}
+.acc-visual{background:var(--white);border:1px solid var(--border);border-radius:var(--rxl);padding:2.5rem;box-shadow:var(--sh)}
+.acc-step{display:flex;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--border)}
+.acc-step:last-child{border-bottom:none;padding-bottom:0}
+.acc-step:first-child{padding-top:0}
+.step-num{width:32px;height:32px;background:var(--green-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:var(--green);flex-shrink:0}
+.acc-step h4{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.acc-step p{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* FEATURES STRIP */
+.feat-strip{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 2rem}
+.feat-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.feat-item{text-align:center;padding:1.5rem}
+.feat-ic{width:52px;height:52px;margin:0 auto 1rem;background:var(--soft);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--green);transition:all .3s}
+.feat-item:hover .feat-ic{background:var(--green-bg);transform:scale(1.05)}
+.feat-ic svg{width:22px;height:22px}
+.feat-item h4{font-size:.95rem;font-weight:600;margin-bottom:.35rem}
+.feat-item p{font-size:.84rem;color:var(--text2);line-height:1.6}
+
+/* GOVERNANCE */
+#governance{background:var(--bg)}
+.gov-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rxl);padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.gov-left p{font-size:1.02rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem}
+.gov-items{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.gov-item{padding:1.5rem;background:var(--bg);border-radius:var(--r);border:1px solid var(--border);transition:all .3s}
+.gov-item:hover{border-color:var(--green);background:var(--green-bg)}
+.gov-item h4{font-size:.92rem;font-weight:600;margin-bottom:.3rem}
+.gov-item p{font-size:.82rem;color:var(--text2);line-height:1.6}
+
+/* ABOUT */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.about-text p{font-size:1.02rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.val{padding:1.8rem;border:1px solid var(--border);border-radius:var(--r);background:var(--bg);transition:all .3s}
+.val:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--sh)}
+.val h4{font-size:.95rem;font-weight:600;color:var(--green);margin-bottom:.35rem}
+.val p{font-size:.84rem;color:var(--text2);line-height:1.6}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rxl);padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.contact-left p{font-size:1.02rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem}
+.contact-note{display:flex;gap:.75rem;padding:1.2rem;background:var(--amber-bg);border-radius:var(--r);margin-top:1rem}
+.contact-note svg{width:20px;height:20px;flex-shrink:0;color:var(--amber);margin-top:1px}
+.contact-note p{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:0}
+.cf{display:flex;flex-direction:column;gap:1.2rem}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cf-g{display:flex;flex-direction:column;gap:.4rem}
+.cf-g label{font-size:.82rem;font-weight:500;color:var(--text)}
+.cf-g input,.cf-g textarea{padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:.92rem;color:var(--text);background:var(--bg);transition:all .2s;outline:none}
+.cf-g input:focus,.cf-g textarea:focus{border-color:var(--green);background:var(--white);box-shadow:0 0 0 3px var(--green-bg)}
+.cf-g textarea{min-height:110px;resize:vertical}
+.cf-g input::placeholder,.cf-g textarea::placeholder{color:var(--text4)}
+.cf-btn{padding:.85rem 2rem;background:var(--dark);color:#fff;border:none;border-radius:100px;font-family:var(--sans);font-size:.95rem;font-weight:500;cursor:pointer;transition:all .2s;align-self:flex-start}
+.cf-btn:hover{background:var(--dark2);transform:translateY(-1px);box-shadow:var(--shl)}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;padding:4rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.footer-logo-img{height:32px;width:auto}
+.footer-brand .dash{background:var(--green-light)}
+.footer-tag{font-size:.88rem;color:rgba(255,255,255,.5);line-height:1.6;max-width:260px}
+.footer-col h5{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:1rem}
+.footer-col a{display:block;font-size:.9rem;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-div{height:1px;background:rgba(255,255,255,.08);margin-bottom:2rem}
+.footer-disc{font-size:.76rem;color:rgba(255,255,255,.35);line-height:1.7;margin-bottom:2rem;max-width:900px}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.35)}
+.footer-bot a{color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.footer-bot a:hover{color:rgba(255,255,255,.6)}
+.flinks{display:flex;gap:1.5rem}
+
+/* ANIMATIONS */
+@keyframes su{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.5);opacity:0}}
+.rv{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.25,.46,.45,.94)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .phil-grid{grid-template-columns:1fr}
+  .risk-grid{grid-template-columns:1fr 1fr}
+  .feat-inner{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}.mob-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,250,248,.98);backdrop-filter:blur(16px);padding:1.5rem 2rem;gap:1rem;border-bottom:1px solid var(--border)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{order:-1}.hero-card-wrap{max-width:380px;margin:0 auto}
+  .appr-grid,.acc-grid,.gov-card,.about-grid,.contact-card{grid-template-columns:1fr}
+  .gov-items,.vals{grid-template-columns:1fr}
+  .risk-grid,.feat-inner{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bot{flex-direction:column;gap:.5rem;text-align:center}
+  .trust-inner{flex-direction:column;gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAkCAYAAADo6zjiAAAByklEQVR4nO2XQW7UQBBF3293hJTsGXmW3ACJI3ALVpyBFVdgw44VN+EQKMoVxruskCIFsPuz8DgxxFbccTuz4Usjjcpy67mquvq36rr+AZyRIUmtpDPgY9M0n4EItDlrDIrAuaQq870kKXRdlwU+pQCkibgnfn8BAEj6N/4kgCel7qjVAFFSNxHX2oUXA4z+G0CSbL8HLm2HYyzZ/lRV1duU0hRwEYA7SfreNM3lOFbX9fUYdFMA2xf0/THsjo7MrboKQFKi7/ShFxKFv3xQ2GLR/wC5AJvUdqmi7SQVmzvZC03ughXKzmYpgG6/338IIbxLKbXcz49Z2RZwWwrAkl5Jer20nJKwXa4Etn/aTrYXZYC+X26LbcOjN5jyDnMy4JJNeB5CqGwvdle2L0oBVJK+dF33LaU0PkMeUyoFoMPhcAVc5b5YsgSBvMkqCvfAcIRnKUg66YEUeEYDOgdwUp0cYM6UDoZ0PFQ2KdWcKb2hd8LjO8DvZwNIKb3Z7XYvYowBoG3bBLwc+CjoosYAArCNpK8x3j+KMWKbfspSse4++QBgqhFtP/jITXog2F5z41kNNZeBxxYOcGerVgPc5GZBUms7Ar/WAvwB0lihMVX0BpEAAAAASUVORK5CYII=" alt="O-Hyphen" class="nav-logo-img"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#risk">Risk</a></li>
+      <li><a href="#accounts">Accounts</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="mob-btn" id="mobBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-dot"></span>Disciplined Investment Management</div>
+      <h1>Capital preservation is the foundation of <em>long-term returns.</em></h1>
+      <p class="hero-desc">O-Hyphen manages portfolios through separately managed accounts with rigorous risk controls, structured decision-making, and a long-term approach to capital stewardship.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-p">Start a Conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#philosophy" class="btn-s">Our Philosophy</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-wrap">
+        <div class="hero-card">
+          <div class="hc-head">
+            <span class="hc-label">Portfolio Overview</span>
+            <span class="hc-status">Active</span>
+          </div>
+          <div class="hc-metrics">
+            <div class="hc-metric"><span>Risk Status</span><strong class="g">Within Limits</strong></div>
+            <div class="hc-metric"><span>Drawdown Control</span><strong>Enforced</strong></div>
+          </div>
+          <div class="hc-bars">
+            <div class="hc-bar"><label>Exposure</label><div class="hc-bar-track"><div class="hc-bar-fill fill-g" style="width:62%"></div></div></div>
+            <div class="hc-bar"><label>Concentration</label><div class="hc-bar-track"><div class="hc-bar-fill fill-a" style="width:38%"></div></div></div>
+            <div class="hc-bar"><label>Liquidity</label><div class="hc-bar-track"><div class="hc-bar-fill fill-m" style="width:85%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <p><strong>No custody</strong> of client funds</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <p><strong>Separately managed</strong> accounts</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+      <p><strong>Defined mandates</strong> &amp; risk limits</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <p><strong>Continuous</strong> monitoring</p>
+    </div>
+  </div>
+</div>
+
+<section id="philosophy">
+  <div class="si">
+    <div class="sh c rv">
+      <span class="st">Philosophy</span>
+      <h2 class="stitle">Three pillars. <em>One discipline.</em></h2>
+      <p class="sd">Markets are uncertain by nature. Rather than attempting to predict outcomes, O-Hyphen focuses on managing exposure, controlling downside risk, and positioning capital for favourable compounding.</p>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-card rv">
+        <div class="phil-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Risk First</h3>
+        <p>Risk is assessed before return. Every position is evaluated in terms of downside impact, portfolio interaction, and liquidity. Capital preservation is the foundation — not an afterthought.</p>
+      </div>
+      <div class="phil-card rv rv-d1">
+        <div class="phil-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Asymmetric Outcomes</h3>
+        <p>Strategies are designed to limit losses while allowing upside potential to exceed downside risk. We structure every position with a favourable risk-reward profile.</p>
+      </div>
+      <div class="phil-card rv rv-d2">
+        <div class="phil-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Process Over Prediction</h3>
+        <p>Decisions are made using repeatable frameworks rather than discretionary impulses or short-term market narratives. Our edge comes from discipline, not speculation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="si">
+    <div class="appr-grid">
+      <div class="rv">
+        <div class="sh">
+          <span class="st">Investment Approach</span>
+          <h2 class="stitle">Actively managed.<br><em>Rigorously controlled.</em></h2>
+        </div>
+        <div class="appr-text">
+          <p>O-Hyphen employs actively managed trading and investment strategies that may include directional, relative-value, and volatility-aware positioning across liquid markets.</p>
+          <p>Strategies are applied selectively and reviewed continuously to ensure they remain consistent with their intended risk profile. No single position, theme, or market is permitted to dominate overall portfolio risk.</p>
+        </div>
+      </div>
+      <div class="appr-items rv rv-d1">
+        <div class="appr-item">
+          <div class="appr-item-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+          <div><h4>Active Exposure Management</h4><p>Portfolios are not static. Exposure is actively managed and adjusted as market conditions evolve.</p></div>
+        </div>
+        <div class="appr-item">
+          <div class="appr-item-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <div><h4>Defined Position Sizing</h4><p>Every position is sized according to defined rules — never based on conviction alone.</p></div>
+        </div>
+        <div class="appr-item">
+          <div class="appr-item-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h4>Continuous Risk Assessment</h4><p>Portfolio-level risk is assessed on an ongoing basis, with limits enforced at all times.</p></div>
+        </div>
+        <div class="appr-item">
+          <div class="appr-item-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+          <div><h4>Regime Adaptability</h4><p>Strategies adapt to changing market environments — responding intelligently to the present.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="si">
+    <div class="sh c rv">
+      <span class="st">Risk Management</span>
+      <h2 class="stitle">Embedded at <em>every stage.</em></h2>
+    </div>
+    <div class="risk-quote rv">"The objective is not to eliminate risk, but to understand it, measure it, and control it."</div>
+    <div class="risk-grid">
+      <div class="risk-card rv"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Pre-Defined Risk Limits</h4><p>Every position carries defined limits at both position and portfolio level before entry.</p></div>
+      <div class="risk-card rv rv-d1"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h4>Drawdown Thresholds</h4><p>Maximum drawdown limits trigger protective measures before losses compound.</p></div>
+      <div class="risk-card rv rv-d2"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h4>Concentration Controls</h4><p>Exposure and concentration limits enforced at all times across asset classes and themes.</p></div>
+      <div class="risk-card rv"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><h4>Liquidity Awareness</h4><p>Liquidity is considered in every trade to ensure exit conditions remain viable under stress.</p></div>
+      <div class="risk-card rv rv-d1"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h4>Ongoing Monitoring</h4><p>Continuous monitoring and periodic review ensure controls function across all conditions.</p></div>
+      <div class="risk-card rv rv-d2"><div class="risk-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><h4>Documented Process</h4><p>Risk decisions follow defined protocols that are recorded, reviewed, and updated regularly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="accounts">
+  <div class="si">
+    <div class="acc-grid">
+      <div class="rv">
+        <div class="sh">
+          <span class="st">Managed Accounts</span>
+          <h2 class="stitle">Your capital.<br><em>Your control.</em></h2>
+        </div>
+        <div class="acc-text">
+          <p>O-Hyphen manages client portfolios via separately managed accounts held in the client's own name with an agreed broker or platform.</p>
+          <p>Clients retain full ownership and custody of their assets. O-Hyphen is granted limited authority to execute trades. Funds are never pooled or held by O-Hyphen. Withdrawals remain solely under the client's control.</p>
+          <p>This approach prioritises transparency, control, and alignment between the client and the investment manager.</p>
+        </div>
+      </div>
+      <div class="acc-visual rv rv-d1">
+        <div class="acc-step"><div class="step-num">1</div><div><h4>Account Setup</h4><p>The client opens an account with an agreed third-party provider.</p></div></div>
+        <div class="acc-step"><div class="step-num">2</div><div><h4>Investment Mandate</h4><p>A written mandate defines objectives, risk parameters, asset scope, and constraints.</p></div></div>
+        <div class="acc-step"><div class="step-num">3</div><div><h4>Trading Authority</h4><p>O-Hyphen is granted authority to manage the account strictly within the agreed mandate.</p></div></div>
+        <div class="acc-step"><div class="step-num">4</div><div><h4>Ongoing Management</h4><p>Portfolios are actively monitored and managed in line with conditions and risk limits.</p></div></div>
+        <div class="acc-step"><div class="step-num">5</div><div><h4>Reporting & Oversight</h4><p>Regular updates and performance information consistent with the agreed framework.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="feat-strip">
+  <div class="feat-inner">
+    <div class="feat-item rv">
+      <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h4>Accountability</h4><p>Clear decision-making authority and responsibility.</p>
+    </div>
+    <div class="feat-item rv rv-d1">
+      <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
+      <h4>Reporting</h4><p>Regular, honest performance communication.</p>
+    </div>
+    <div class="feat-item rv rv-d2">
+      <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h4>Risk Oversight</h4><p>Separation between execution and oversight.</p>
+    </div>
+    <div class="feat-item rv rv-d3">
+      <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+      <h4>Integrity</h4><p>No selective disclosure or preferential treatment.</p>
+    </div>
+  </div>
+</div>
+
+<section id="governance">
+  <div class="si">
+    <div class="sh c rv">
+      <span class="st">Governance</span>
+      <h2 class="stitle">Transparent by <em>design.</em></h2>
+      <p class="sd">Performance is reported in context, with emphasis on risk, volatility, and drawdowns — not headline returns alone.</p>
+    </div>
+    <div class="gov-card rv">
+      <div class="gov-left">
+        <p>O-Hyphen operates with defined processes and accountability, even at an early stage of growth. Key principles are built into the firm's foundation, not bolted on later.</p>
+        <p>Operational frameworks are designed to scale as the business evolves, supporting future growth in assets, strategies, and operating capabilities.</p>
+      </div>
+      <div class="gov-items">
+        <div class="gov-item"><h4>Decision Separation</h4><p>Clear separation between decision-making and oversight functions.</p></div>
+        <div class="gov-item"><h4>Documented Procedures</h4><p>Investment and risk procedures are documented and followed.</p></div>
+        <div class="gov-item"><h4>Ethical Conduct</h4><p>Integrity in all client interactions without exception.</p></div>
+        <div class="gov-item"><h4>Scalable Design</h4><p>Built to support growth subject to appropriate governance.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="si">
+    <div class="about-grid">
+      <div class="rv">
+        <div class="sh">
+          <span class="st">About</span>
+          <h2 class="stitle">Built for the <em>long term.</em></h2>
+        </div>
+        <div class="about-text">
+          <p>O-Hyphen is an investment management firm built around structured decision-making, rigorous risk controls, and a long-term approach to capital stewardship.</p>
+          <p>The firm works with a limited number of clients at any given time to ensure focus and consistency of execution. O-Hyphen does not provide services to the general public and does not offer guaranteed outcomes.</p>
+          <p>The firm's structure, processes, and controls are designed to support future growth — subject to appropriate governance and regulatory considerations.</p>
+        </div>
+      </div>
+      <div class="rv rv-d1">
+        <h3 style="font-size:.95rem;font-weight:600;margin-bottom:1rem;color:var(--text3)">Who we work with</h3>
+        <div class="vals">
+          <div class="val"><h4>High-Net-Worth</h4><p>Individuals seeking professional, risk-aware portfolio management.</p></div>
+          <div class="val"><h4>Sophisticated</h4><p>Investors with an understanding of market risk and investment complexity.</p></div>
+          <div class="val"><h4>Aligned</h4><p>Clients seeking discipline and process — not speculative trading.</p></div>
+          <div class="val"><h4>Long-Term</h4><p>Partners who value trust and consistency over short-term excitement.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="si">
+    <div class="sh c rv">
+      <span class="st">Contact</span>
+      <h2 class="stitle">Start the <em>conversation.</em></h2>
+      <p class="sd">Enquiries are handled on a private and confidential basis.</p>
+    </div>
+    <div class="contact-card rv">
+      <div class="contact-left">
+        <p>O-Hyphen works with a select group of sophisticated investors aligned with a disciplined, risk-aware approach to investment management.</p>
+        <p>If you are interested in learning more about managed accounts, we welcome your enquiry. All engagements begin with a private conversation to assess suitability.</p>
+        <div class="contact-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p>Prospective clients may be asked to provide information to determine suitability before any services are discussed. Eligibility criteria apply.</p>
+        </div>
+      </div>
+      <form class="cf" onsubmit="event.preventDefault();handleSubmit()">
+        <div class="cf-row">
+          <div class="cf-g"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+          <div class="cf-g"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="cf-g"><label>Phone (Optional)</label><input type="tel" placeholder="+44 000 000 0000"></div>
+        <div class="cf-g"><label>Message</label><textarea placeholder="Tell us briefly about your investment background and what you're looking for."></textarea></div>
+        <button type="submit" class="cf-btn">Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAkCAYAAADo6zjiAAABhElEQVR4nO2Yy03DQBRFz7WNkMieAugAiRLoghU1sKIFNuxY0QlFoChtsEKKxCf2ZWFbmGScZOxxsuFKlqyR3+jM+8y8sWy/AyfEadXY3Et6tF1IWkXOAUABnAF5pF0FZMSDryhrJluXA886AIHxQQCDXJcKoADKwLjGThwD0KpdjYBbYE7tIahd/gBcEwZOAtDVq6R5d8D22xropAAz2xm/1VGSIONDynrGK0kVtevb96Qr3wVwMP0DZEwU231VEN6KB8l29AbWV4aDJCnam6kAStt3wA312bLP6SrgIwmAJNu+AC5jbVOG4JM6n6I8kLIM+3qHrd+n9EDbWcV0V7MkALZz4Al4oQ7DvuVYpfKAJC2ARaxhshA0x3fMzipS5kDn+I5SS300ZRywAe0DOKqODtCXhFlT2zmAbZgoVH0AS0klnTuA7e9DAlzZPuXvxeS8eRcJu6guQNfFz1tscsbdJzcAQokYWuEkOTD2jj8aqs8DuyZubZIALBn2i6YAvsYC/ABE0WzuhIgZEwAAAABJRU5ErkJggg==" alt="O-Hyphen" class="footer-logo-img"></div>
+        <p class="footer-tag">Disciplined investment management focused on risk, resilience, and repeatability.</p>
+      </div>
+      <div class="footer-col"><h5>Firm</h5><a href="#philosophy">Philosophy</a><a href="#approach">Investment Approach</a><a href="#risk">Risk Management</a><a href="#accounts">Managed Accounts</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#governance">Governance</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Risk Disclosure</a></div>
+    </div>
+    <div class="footer-div"></div>
+    <p class="footer-disc"><strong>Important Information:</strong> Investing involves risk. The value of investments and any income derived from them may fluctuate, and investors may not get back the amount originally invested. Past performance is not a reliable indicator of future results. Information on this website is provided for general informational purposes only and does not constitute investment advice, an offer, or a solicitation to invest. Investment services are provided subject to eligibility, suitability, and applicable legal and regulatory requirements.</p>
+    <div class="footer-bot">
+      <span>&copy; 2026 O-Hyphen. All rights reserved.</span>
+      <div class="flinks"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>30));
+document.getElementById('mobBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+function handleSubmit(){const b=document.querySelector('.cf-btn');b.textContent='Enquiry Submitted';b.style.background='var(--green)';b.disabled=true;setTimeout(()=>{b.textContent='Submit Enquiry';b.style.background='';b.disabled=false},3000)}
+</script>
+</body>
+</html>
